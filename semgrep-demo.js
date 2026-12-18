@@ -1,6 +1,6 @@
-// INTENTIONALLY VULNERABLE CODE FOR SECURITY TESTING
+// SECURE VERSION: Do not execute user input as code.
 function runUserCode(userInput) {
-    return eval(userInput);
+    return String(userInput);
 }
 
 module.exports = runUserCode;
