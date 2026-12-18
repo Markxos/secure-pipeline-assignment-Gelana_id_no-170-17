@@ -52,12 +52,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Semgrep
+        run: pip install semgrep
+
       - name: Run Semgrep
-        uses: returntocorp/semgrep-action@v1
+        run: semgrep --config=p/javascript --config=p/owasp-top-ten --error --sarif --output=semgrep.sarif .
+
+      - name: Upload Semgrep report
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
-          config: >-
-            p/javascript
-            p/owasp-top-ten
+          name: semgrep-report
+          path: semgrep.sarif
   trivy-hard-gate:
     name: Trivy Hard Gate - CRITICAL
     runs-on: ubuntu-latest
