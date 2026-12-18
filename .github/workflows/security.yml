@@ -55,7 +55,9 @@ jobs:
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         with:
-          config: p/security-audit
+          config: >-
+            p/javascript
+            p/owasp-top-ten
   trivy-hard-gate:
     name: Trivy Hard Gate - CRITICAL
     runs-on: ubuntu-latest
