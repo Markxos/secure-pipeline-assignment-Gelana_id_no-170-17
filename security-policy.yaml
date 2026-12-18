@@ -1,0 +1,16 @@
+policy:
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: warn
+
+  exceptions:
+    - cve: CVE-2026-4800
+      reason: Temporary exception for assignment demonstration
+      expires: "2027-01-17"

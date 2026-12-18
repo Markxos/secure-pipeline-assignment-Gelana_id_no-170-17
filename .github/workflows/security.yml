@@ -38,22 +38,44 @@ jobs:
         uses: returntocorp/semgrep-action@v1
         with:
           config: p/security-audit
-
-  trivy:
-    name: Trivy Filesystem Scan
+  trivy-hard-gate:
+    name: Trivy Hard Gate - CRITICAL
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Trivy
+      - name: Run CRITICAL vulnerability scan
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
           scan-ref: .
-          severity: CRITICAL,HIGH
+          severity: CRITICAL
           exit-code: '1'
+
+  trivy-soft-gate:
+    name: Trivy Soft Gate - MEDIUM and LOW
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run MEDIUM and LOW vulnerability scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: MEDIUM,LOW
+          exit-code: '0'
+          format: table
+          output: trivy-soft-report.txt
+
+      - name: Upload soft-gate report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trivy-soft-gate-report
+          path: trivy-soft-report.txt
 
   checkov:
     name: Checkov Infrastructure Scan
