@@ -1,0 +1,8 @@
+rules:
+  - id: detect-unsafe-eval
+    languages:
+      - javascript
+    message: "Security risk: eval() can execute untrusted input."
+    severity: ERROR
+    mode: search
+    pattern: eval($INPUT)
