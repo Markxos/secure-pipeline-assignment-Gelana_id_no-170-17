@@ -119,8 +119,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run OWASP ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.12.0
+        run: |
+          mkdir -p zap-report
+          chmod 777 zap-report
+          docker run --rm \
+            -v "$(pwd)/zap-report:/zap/wrk/:rw" \
+            -t ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t https://example.com \
+            -J report_json.json -w report_md.md -r report_html.html || true
+
+      - name: Upload ZAP report
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
-          target: 'https://example.com'
-          allow_issue_writing: false
-          artifact_name: 'zap-baseline-scan'
+          name: zap-dast-report
+          path: zap-report/
